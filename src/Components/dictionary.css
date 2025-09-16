@@ -1,0 +1,107 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url("https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/dictionary-GettyImages-1078920816?_a=BAVAZGID0");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.dictionary {
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  background-color: rgba(0, 0, 0, 0.6);
+  width: 100%;
+  max-width: 500px;
+}
+
+form {
+  display: flex;
+  margin-bottom: 20px;
+  gap: 5px; 
+}
+
+input {
+  flex: 1;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+  font-size: 16px;
+  min-width: 0; 
+}
+
+button {
+  padding: 15px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #ff6f61;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  white-space: nowrap; 
+}
+button:hover {
+  background-color: #ff3b2e;
+}
+
+.results {
+  margin-top: 20px;
+}
+
+.results p {
+  margin: 15px 0;
+}
+
+@media (max-width: 600px) {
+  .dictionary {
+    padding: 25px;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  input, button {
+    width: 100%;
+    border-radius: 5px;
+  }
+
+  button {
+    margin-top: 10px;
+    font-size: 15px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  body {
+    padding: 10px;
+  }
+
+  .dictionary {
+    padding: 20px;
+  }
+
+  input {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

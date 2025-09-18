@@ -29,6 +29,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+
+
+
+
+
+
+
 .dictionary {
   background-color: var(--card-bg);
   border-radius: 12px;
@@ -183,3 +190,35 @@ button:focus:not(:disabled) {
     font-size: 1.5rem;
   }
 }
+
+
+
+
+
+ .title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.9rem, 6vw, 3.2rem);
+    color: #ffffff;
+    text-align: center;
+    margin: 30px;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.02em;
+  }
+
+  .title .accent {
+    color: #FF6B5A;
+    position: relative;
+    padding: 0 4px;
+  }
+
+  .title .accent::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -6px;
+    height: 3px;
+    background: linear-gradient( 90deg,rgba(255, 107, 90, 0.2), rgba(255, 107, 90, 0.4) );
+    border-radius: 2px;
+  }

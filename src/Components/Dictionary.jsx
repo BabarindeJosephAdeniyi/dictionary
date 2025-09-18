@@ -63,6 +63,7 @@ const handleClick = (e) => {
   return (
 
     <div>
+      <h1 className='title'>Word <span className='accent'>Explorer</span></h1>
       <form action="">
         <input type="search" name="" value={words} onChange={(e) => setWords(e.target.value)} placeholder='Search your word here...' id="" />
          <button type="submit" onClick={handleClick} disabled={loading}>

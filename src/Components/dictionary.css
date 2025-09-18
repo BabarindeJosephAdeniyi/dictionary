@@ -1,3 +1,11 @@
+:root {
+  --primary-color: #ff6f61;
+  --primary-hover: #ff3b2e;
+  --background-overlay: rgba(0, 0, 0, 0.7);
+  --card-bg: rgba(0, 0, 0, 0.65);
+  --font-family: 'Poppins', sans-serif;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,8 +13,8 @@
 }
 
 body {
-  font-family: "Poppins", sans-serif;
-  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+  font-family: var(--font-family);
+  background: linear-gradient(var(--background-overlay), var(--background-overlay)),
     url("https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/dictionary-GettyImages-1078920816?_a=BAVAZGID0");
   background-size: cover;
   background-position: center;
@@ -16,58 +24,120 @@ body {
   align-items: center;
   padding: 20px;
   min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .dictionary {
-  padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
   width: 100%;
-  max-width: 500px;
+  max-width: 540px;
+  padding: 40px 35px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  transition: background-color 0.3s ease;
 }
 
 form {
   display: flex;
-  margin-bottom: 20px;
-  gap: 5px; 
+  margin-bottom: 25px;
+  gap: 12px;
 }
 
 input {
   flex: 1;
-  padding: 15px 20px;
-  border: none;
-  border-radius: 5px;
-  outline: none;
+  padding: 14px 20px;
   font-size: 16px;
-  min-width: 0; 
+  border-radius: 6px;
+  border: none;
+  outline-offset: 3px;
+  outline-color: var(--primary-color);
+  transition: box-shadow 0.3s ease;
+}
+
+input:focus {
+  box-shadow: 0 0 8px var(--primary-color);
 }
 
 button {
-  padding: 15px 20px;
-  border: none;
-  border-radius: 5px;
-  background-color: #ff6f61;
-  color: white;
+  padding: 14px 28px;
+  background-color: var(--primary-color);
+  color: #fff;
   font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
   cursor: pointer;
-  white-space: nowrap; 
+  white-space: nowrap;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-button:hover {
-  background-color: #ff3b2e;
+
+button:disabled {
+  background-color: #a96f66;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled),
+button:focus:not(:disabled) {
+  background-color: var(--primary-hover);
+  transform: scale(1.05);
+  outline: none;
 }
 
 .results {
-  margin-top: 20px;
+
+  margin-top: 30px;
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 111, 97, 0.2);
+
+
 }
 
 .results p {
-  margin: 15px 0;
+  margin-bottom: 12px;
+}
+
+.results h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.results audio {
+  width: 100%;
+  margin: 10px 0 20px;
+  outline: none;
+  border-radius: 6px;
+  /* box-shadow: 0 0 10px rgba(255, 111, 97, 0.6); */
+}
+
+.results > div > div {
+  margin-bottom: 18px;
+}
+
+.results p b {
+  color: var(--primary-color);
 }
 
 @media (max-width: 600px) {
   .dictionary {
-    padding: 25px;
+    padding: 25px 20px;
+    max-width: 100%;
   }
 
   form {
@@ -76,32 +146,40 @@ button:hover {
 
   input, button {
     width: 100%;
-    border-radius: 5px;
+    border-radius: 6px;
+    font-size: 15px;
   }
 
   button {
-    margin-top: 10px;
-    font-size: 15px;
-    padding: 12px;
+    padding: 14px 0;
+    margin-top: 12px;
+  }
+
+  .results h2 {
+    font-size: 1.75rem;
   }
 }
 
 @media (max-width: 400px) {
   body {
-    padding: 10px;
-  }
-
-  .dictionary {
-    padding: 20px;
+    padding: 12px;
   }
 
   input {
     font-size: 14px;
-    padding: 12px;
+    padding: 12px 16px;
   }
 
   button {
     font-size: 14px;
-    padding: 10px;
+    padding: 12px 0;
+  }
+
+  .results {
+    font-size: 14px;
+  }
+
+  .results h2 {
+    font-size: 1.5rem;
   }
 }
